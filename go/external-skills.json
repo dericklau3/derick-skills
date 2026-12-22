@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "skills": [
+    {
+      "name": "golang-patterns",
+      "repository": "https://github.com/affaan-m/ECC",
+      "upstream_path": "skills/golang-patterns",
+      "tracking_ref": "main",
+      "installed_commit": "b92f181b3b748d1abbc2afd94af6aa7d8c8fca29",
+      "installed_on": "2026-10-13",
+      "install_directory": "${CODEX_HOME:-~/.codex}/skills/golang-patterns",
+      "installed_files_sha256": {
+        "SKILL.md": "d643e354683167727cfeb76934855db988468cd15b3ca01db9a32db43902edf7"
+      }
+    }
+  ]
+}

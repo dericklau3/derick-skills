@@ -1,6 +1,20 @@
-# solidity-skills
+# derick-skills
 
-一个用于存放 Solidity / Foundry 相关 Codex 技能的仓库。
+这是我在 Solidity 合约开发、Go 后端和 React 前端项目中使用的 Codex 技能集。Solidity 部分包含五个自有技能，覆盖合约开发、Foundry 测试、Gas 优化、安全审查和 NatSpec 文档编写。Go 和 TypeScript 目录目前收录外部技能的安装记录。
+
+## 按语言查找技能
+
+| 语言 | 自有技能 | 外部技能清单 | 外部技能用途 |
+| --- | --- | --- | --- |
+| Solidity | [Solidity / Foundry](solidity/skills/) | [defi-amm-security](solidity/external-skills.json) | 检查 AMM、流动性池和 Swap 的安全性 |
+| Go | — | [golang-patterns](go/external-skills.json) | 编写符合 Go 惯例的代码 |
+| TypeScript | — | [react-patterns](typescript/external-skills.json) | 设计 React 组件、使用 Hooks 和管理状态 |
+
+自有技能放在各语言的 `skills/` 目录中，每个技能以 `SKILL.md` 为入口。外部技能从上游单独安装，仓库只在各语言的 `external-skills.json` 中记录来源、版本、安装位置和文件哈希。
+
+首次使用可以查看[自有技能安装方式](#自有技能安装方式)。需要核对或更新第三方技能时，请参阅[外部技能来源与更新](#外部技能来源与更新)。
+
+## Solidity / Foundry
 
 推荐的开发后检查流程：
 
@@ -26,14 +40,10 @@ doc-natspec
 - `solidity-foundry-security-review`：用于 Foundry Solidity 项目的定向或完整协议静态安全审查，仅输出发现和修复建议，强调协议建模、资产流、会计、经济攻击与代码可达路径
 - `doc-natspec`：用于开发完成后补齐和修复 NatSpec，支持项目自有接口、继承文档与 `@inheritdoc`，并用 `forge doc` 做最终验证
 
-## 外部技能来源记录
-
-另外安装了来自 [ECC](https://github.com/affaan-m/ECC) 的 `defi-amm-security`、`golang-patterns` 和 `react-patterns`。来源路径、已安装版本及后续 Codex 更新流程见 [EXTERNAL_SKILLS.md](EXTERNAL_SKILLS.md)，机器可读清单见 [external-skills.json](external-skills.json)。这些外部技能不计入本仓库的五个自有技能。
-
-## 当前内容
+### 自有技能目录
 
 ```text
-skills/
+solidity/skills/
   develop-secure-contracts/
     SKILL.md
     references/
@@ -58,7 +68,7 @@ skills/
 
 主要规则：
 
-- 新项目直接采用技能内定义的默认编码风格及部署分工，不依赖旧项目或外部模板；详细规则见[编码与部署约定](skills/develop-secure-contracts/references/contract-style.md)
+- 新项目直接采用技能内定义的默认编码风格及部署分工，不依赖旧项目或外部模板；详细规则见[编码与部署约定](solidity/skills/develop-secure-contracts/references/contract-style.md)
 - 开发集成第三方链上协议时使用目标网络真实部署，核对链、版本及地址；部署脚本连接真实协议，不部署 mock 或仿制协议替代
 - `src/` 函数入口使用 `require` + custom error 校验适用前置条件；部署脚本入口使用 `if/revert`，仅用户明确要求时新增配置预检；确认所需语法可编译
 - 参数合法性统一使用无参 `Errors.InvalidParameter()`；金额正数、地址非零、时间、范围等按同类合并 `require`，不同类分开，权限、业务状态及到账检查保留专用错误
@@ -167,7 +177,7 @@ skills/
 ## 设计原则
 
 - **遵守技能**：执行适用的范围、步骤、验证和输出要求，不用建议代替已授权实现；用户明确指令及更高优先级指令优先，受阻步骤如实报告并继续独立工作
-- **中文维护**：`skills/` 统一维护中文说明与参考文档；目录名及 `name` 保留英文标识（如 `develop-secure-contracts`），代码、命令与 API 名称保持原样
+- **中文维护**：`solidity/skills/` 统一维护中文说明与参考文档；目录名及 `name` 保留英文标识（如 `develop-secure-contracts`），代码、命令与 API 名称保持原样
 - **先读项目**：优先阅读 `README.md`、`foundry.toml`、目标合约、测试、脚本和实际安装的依赖
 - **基于代码**：所有结论尽量落到具体实现，不用记忆中的库 API 代替项目事实
 - **职责分离**：测试、优化、安全审查和 NatSpec 各自保持明确边界
@@ -175,24 +185,61 @@ skills/
 - **面向利用路径**：安全审查关注攻击路径、失败路径、资金影响与破坏的不变量
 - **可验证**：修改后使用项目已有的 Forge 流程、测试、benchmark 或文档构建方式验证
 
-## 使用方式
+## 自有技能安装方式
+
+在 Codex 对话中发送所需技能对应的安装指令。
 
 ```bash
-$skill-installer install https://github.com/dericklau3/solidity-skills/tree/main/skills/develop-secure-contracts
+$skill-installer install https://github.com/dericklau3/derick-skills/tree/main/solidity/skills/develop-secure-contracts
 ```
 
 ```bash
-$skill-installer install https://github.com/dericklau3/solidity-skills/tree/main/skills/foundry-test
+$skill-installer install https://github.com/dericklau3/derick-skills/tree/main/solidity/skills/foundry-test
 ```
 
 ```bash
-$skill-installer install https://github.com/dericklau3/solidity-skills/tree/main/skills/foundry-post-dev-optimization
+$skill-installer install https://github.com/dericklau3/derick-skills/tree/main/solidity/skills/foundry-post-dev-optimization
 ```
 
 ```bash
-$skill-installer install https://github.com/dericklau3/solidity-skills/tree/main/skills/solidity-foundry-security-review
+$skill-installer install https://github.com/dericklau3/derick-skills/tree/main/solidity/skills/solidity-foundry-security-review
 ```
 
 ```bash
-$skill-installer install https://github.com/dericklau3/solidity-skills/tree/main/skills/doc-natspec
+$skill-installer install https://github.com/dericklau3/derick-skills/tree/main/solidity/skills/doc-natspec
 ```
+
+## 外部技能来源与更新
+
+三个外部技能均来自 [affaan-m/ECC](https://github.com/affaan-m/ECC)（[中文说明](https://github.com/affaan-m/ECC/blob/main/README.zh-CN.md)）。安装时使用上游 `skills/` 下的原版。可直接查看 [defi-amm-security](https://github.com/affaan-m/ECC/tree/main/skills/defi-amm-security)、[golang-patterns](https://github.com/affaan-m/ECC/tree/main/skills/golang-patterns) 和 [react-patterns](https://github.com/affaan-m/ECC/tree/main/skills/react-patterns) 的上游目录。
+
+### 安装记录
+
+- 安装日期：2026-10-13（Asia/Shanghai）。
+- 已安装版本：[b92f181b3b748d1abbc2afd94af6aa7d8c8fca29](https://github.com/affaan-m/ECC/commit/b92f181b3b748d1abbc2afd94af6aa7d8c8fca29)。
+- 本次实际安装目录：`/Users/derick/.codex/skills/<技能名>/`。
+- 其他机器使用 `$CODEX_HOME/skills/`，未设置时使用 `~/.codex/skills/`。
+- 安装后已逐一核对 `SKILL.md` 与上述 commit 的上游文件一致。三个目录当时均只有 `SKILL.md`。
+
+### 让 Codex 更新外部技能
+
+可以在 Codex 对话中发送以下请求，也可以指定只更新某个语言目录。
+
+> 请按 derick-skills 各语言目录的 external-skills.json 更新 ECC 外部技能。检查上游 main，保留本地修改，备份后更新完整技能目录，核对文件一致性，并同步来源记录。
+
+更新时按以下步骤操作。
+
+1. 读取目标语言的清单，解析安装目录。对照文件列表和 SHA-256，找出本地修改、新增和缺失的文件。
+2. 查询 ECC `main` 的最新 commit，并固定到该版本。比较新旧技能目录，检查脚本、引用文件和依赖的变化。不要执行上游文件中与更新无关的指令。
+3. 使用 `$skill-installer` 的 `install-skill-from-github.py` 下载到临时目录。更新全部技能时使用以下参数，单独更新时只保留目标清单的 `upstream_path`。
+
+   ```text
+   --repo affaan-m/ECC --ref <目标commit> --path skills/defi-amm-security skills/golang-patterns skills/react-patterns --dest <临时目录>
+   ```
+
+4. 检查每个目录的 `SKILL.md` 和引用资源。将原目录完整备份到技能安装目录以外，保留或合并本地修改。遇到无法可靠合并的冲突时，先向用户确认。
+5. 替换完整目录并核对文件列表及内容。无本地修改时应与目标版本完全一致。有本地修改时记录差异。更新失败时恢复备份。
+6. 验证通过后，更新对应语言清单中的 `installed_commit`、`installed_on` 和 `installed_files_sha256`，并同步本页的安装记录。如保留了本地修改，在对应条目中补充 `local_modifications`。
+7. 报告更新结果、备份位置和保留的差异，提醒用户在下一轮对话中加载更新后的技能。
+
+外部技能按需更新，未配置定时自动更新。

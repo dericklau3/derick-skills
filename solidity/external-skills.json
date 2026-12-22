@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "skills": [
+    {
+      "name": "defi-amm-security",
+      "repository": "https://github.com/affaan-m/ECC",
+      "upstream_path": "skills/defi-amm-security",
+      "tracking_ref": "main",
+      "installed_commit": "b92f181b3b748d1abbc2afd94af6aa7d8c8fca29",
+      "installed_on": "2026-10-13",
+      "install_directory": "${CODEX_HOME:-~/.codex}/skills/defi-amm-security",
+      "installed_files_sha256": {
+        "SKILL.md": "06f662a81b1faebb9930118302d88d649dbc5bcbf7dfe87c3780ddc72f2d6516"
+      }
+    }
+  ]
+}
