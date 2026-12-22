@@ -1,18 +1,26 @@
 # derick-skills
 
-这是我在 Solidity 合约开发、Go 后端和 React 前端项目中使用的 Codex 技能集。Solidity 部分包含五个自有技能，覆盖合约开发、Foundry 测试、Gas 优化、安全审查和 NatSpec 文档编写。Go 和 TypeScript 目录目前收录外部技能的安装记录。
+这是我在 Solidity 合约开发、Go 后端、React 前端和网站 SEO 项目中使用的 Codex 技能集。Solidity 部分包含五个自有技能，覆盖合约开发、Foundry 测试、Gas 优化、安全审查和 NatSpec 文档编写。Web 部分提供跨框架的网站 SEO 与图标优化。Go 和 TypeScript 目录目前收录外部技能的安装记录。
 
-## 按语言查找技能
+## 按领域查找技能
 
-| 语言 | 自有技能 | 外部技能清单 | 外部技能用途 |
+| 领域 | 自有技能 | 外部技能清单 | 外部技能用途 |
 | --- | --- | --- | --- |
 | Solidity | [Solidity / Foundry](solidity/skills/) | [defi-amm-security](solidity/external-skills.json) | 检查 AMM、流动性池和 Swap 的安全性 |
+| Web | [website-seo](web/skills/website-seo/SKILL.md) | — | — |
 | Go | — | [golang-patterns](go/external-skills.json) | 编写符合 Go 惯例的代码 |
 | TypeScript | — | [react-patterns](typescript/external-skills.json) | 设计 React 组件、使用 Hooks 和管理状态 |
 
-自有技能放在各语言的 `skills/` 目录中，每个技能以 `SKILL.md` 为入口。外部技能从上游单独安装，仓库只在各语言的 `external-skills.json` 中记录来源、版本、安装位置和文件哈希。
+自有技能放在各领域的 `skills/` 目录中，每个技能以 `SKILL.md` 为入口。外部技能从上游单独安装，仓库只在各领域的 `external-skills.json` 中记录来源、版本、安装位置和文件哈希。
 
 首次使用可以查看[自有技能安装方式](#自有技能安装方式)。需要核对或更新第三方技能时，请参阅[外部技能来源与更新](#外部技能来源与更新)。
+
+## Web / SEO
+
+[website-seo](web/skills/website-seo/SKILL.md) 适用于静态站、服务端渲染和前端应用。可按技术 SEO、站内结构、内容、性能四轮完整实施，也可只做某一轮或只读审查。
+
+- [站点图标](web/skills/website-seo/references/favicon.md) 包含 Chrome、Google 搜索和移动端主屏的图标配置及验证方法，附 [SVG / PNG 转多尺寸图标脚本](web/skills/website-seo/scripts/generate_favicons.py)。
+- [上线与索引排查](web/skills/website-seo/references/indexing.md) 覆盖历史网址、Sitemap、规范地址和 Search Console 状态核对。
 
 ## Solidity / Foundry
 
@@ -32,7 +40,7 @@ solidity-foundry-security-review
 doc-natspec
 ```
 
-当前仓库内置五个技能：
+Solidity 目录内置五个技能：
 
 - `develop-secure-contracts`：使用 OpenZeppelin 权限、重入保护、紧急暂停、ERC20、ERC721 和 UUPS 组件开发合约，强制入口校验、资金流顺序及合法调用流程
 - `foundry-test`：直接补齐高价值单元、集成、fuzz、invariant 与回归测试并运行 `forge test`，测试目的写在函数顶部，最终简短报告实际结果
@@ -207,6 +215,10 @@ $skill-installer install https://github.com/dericklau3/derick-skills/tree/main/s
 
 ```bash
 $skill-installer install https://github.com/dericklau3/derick-skills/tree/main/solidity/skills/doc-natspec
+```
+
+```bash
+$skill-installer install https://github.com/dericklau3/derick-skills/tree/main/web/skills/website-seo
 ```
 
 ## 外部技能来源与更新
